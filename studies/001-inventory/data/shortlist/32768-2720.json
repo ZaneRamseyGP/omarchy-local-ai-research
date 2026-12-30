@@ -1,0 +1,60 @@
+{
+  "tokens": 32768,
+  "seed": 2720,
+  "prompt_sha256": "1e86d99f51afffa6753cbe9289d4468bbf4f2593df1fa4a4ada5d4738f6fad33",
+  "positions": [
+    1133,
+    15501,
+    30816
+  ],
+  "short_tokens": 210,
+  "short_sha256": "25f9907fdea8b0a1a99e3bb24f27e261dedf219de17d6d9c5a2b70b33ae9a3fb",
+  "numbered_lines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    79,
+    1025,
+    1971
+  ],
+  "extraction_seconds": 0.03552,
+  "completion_seconds": 3.9492,
+  "actual": "ivory-110, oak-227, copper-797",
+  "expected": [
+    "ivory-110",
+    "oak-227",
+    "copper-797"
+  ],
+  "verification": [
+    {
+      "field": "AUDITED dispatch label for ORCHID",
+      "state": "verified",
+      "lines": [
+        79
+      ],
+      "value": "ivory-110",
+      "match": true
+    },
+    {
+      "field": "AUDITED dispatch label for CANYON",
+      "state": "verified",
+      "lines": [
+        1025
+      ],
+      "value": "oak-227",
+      "match": true
+    },
+    {
+      "field": "AUDITED dispatch label for HARBOR",
+      "state": "verified",
+      "lines": [
+        1971
+      ],
+      "value": "copper-797",
+      "match": true
+    }
+  ],
+  "exact": true
+}

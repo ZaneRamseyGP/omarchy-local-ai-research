@@ -1,0 +1,32 @@
+{
+  "runtime": "llama.cpp 37ef73b56, CPU only, Flash Attention, f16 KV",
+  "model": "Qwen3-VL-2B-Instruct-Q4_K_M.gguf",
+  "sha256": "858fcf2a39dc73b26dd86592cb0a5f949b59d1edb365d1dea98e46b02e955e56",
+  "threads": 4,
+  "seed": 2718,
+  "prompt_sha256": "eb1755991be8b7a18af4f88f3553d7c9daa618951aa8b57938f6995028114e32",
+  "tokens_evaluated": 32768,
+  "context": 33024,
+  "seconds": 827.73,
+  "prompt_seconds": 811.90625,
+  "peak_rss_mib_sampled": 5888.3,
+  "min_host_available_gib": 42.39,
+  "positions": [
+    1145,
+    15539,
+    30885
+  ],
+  "expected": [
+    "cedar-093",
+    "cedar-706",
+    "lemon-825"
+  ],
+  "actual": "cedar-093, cedar-706, lemon-825",
+  "hits": [
+    true,
+    true,
+    true
+  ],
+  "correct_order": true,
+  "strict_match": true
+}

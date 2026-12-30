@@ -1,0 +1,14 @@
+0.00.151.114 I print_info: n_ctx_train           = 262144
+0.00.151.115 I print_info: n_layer               = 28
+0.00.151.121 I print_info: n_head_kv             = 8
+0.00.151.122 I print_info: n_embd_head_k         = 128
+0.00.151.122 I print_info: n_embd_head_v         = 128
+0.01.276.741 I llama_context: n_ctx_seq             = 8448
+0.01.276.742 I llama_context: flash_attn            = enabled
+0.01.276.745 I llama_context: n_ctx_seq (8448) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.01.324.851 I llama_kv_cache:        CPU KV buffer size =   924.00 MiB
+0.01.324.860 I llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 128
+0.01.324.860 I llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 128
+0.01.326.790 I sched_reserve:        CPU compute buffer size =   393.03 MiB
+1.30.082.047 I common_perf_print: prompt eval time =   85417.13 ms /  8192 tokens (   10.43 ms per token,    95.91 tokens per second)
+1.30.082.049 I common_perf_print:        eval time =    3329.07 ms /    19 runs   (  175.21 ms per token,     5.71 tokens per second)

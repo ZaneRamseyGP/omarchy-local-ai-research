@@ -1,0 +1,51 @@
+{
+  "source_tokens": 131072,
+  "seed": 2719,
+  "expected": [
+    "cedar-091",
+    "coral-170",
+    "olive-659"
+  ],
+  "source_positions": [
+    4731,
+    63706,
+    123406
+  ],
+  "source_sha256": "ac276c57bb5fe39215bff4711bb98cf669194b07acad8cf58fb9d42e6082650d",
+  "inventory_sha256": "b9ef725896f8f042b9693bb5f86ee0c5aa26a141c5b479c155c314c2ef50107b",
+  "inventory_bytes": 344030,
+  "task": "Use grep on inventory.txt to find the three AUDITED dispatch labels for ORCHID, CANYON, and HARBOR. Ignore ordinary stock reports. Preserve each word, hyphen and number. Reply with just their values in that order, separated by commas.",
+  "sources": {
+    "m1_pi.py": "55bc46195a7a4ad5a929fbf20fdce2b6c18ea38c9545c401305ab15d78cba3ae",
+    "m1_ai.py": "b0b899d6b4de67beff1210c46be32bf3356c33205fce3ff366a9043bb31a13e3",
+    "pi-worker.py": "a03af2fef8b96e640fe373f8c67587e00a58aabbbe99802e0006823242cb3339",
+    "pi-scope.ts": "881fbeaa49c2e8f27df1765d5df59faea5b03c5a6ed0371b27a8b6b919cd33fe",
+    "long.py": "9be72b44f70e834c9b2d045f041b1393f894265096c56428ef704908c2315962",
+    "search.py": "8421ddb27333c09fc0179d82cc718f5d8ea824ec1963c9330b8a1a350616ac2f",
+    "pi": "e2719405a4c9ac6629350982a1d7cb62baaf722926157852ac5bea0f04c9bdc0",
+    "agent_local.py": "ad2316d91d44c9fb41626fc903a487efcee107795934608b9deb35b63fdd484e",
+    "llama-server": "f9d52a8cb974814f462e890af67b71d6e757d1e96528b2394d129e917fd2c8de"
+  },
+  "model_sha256": "858fcf2a39dc73b26dd86592cb0a5f949b59d1edb365d1dea98e46b02e955e56",
+  "response": {
+    "model": "qwen3-vl-2b",
+    "provider": "omarchy-local",
+    "calls": [
+      {
+        "tool": "grep",
+        "status": "ok"
+      }
+    ],
+    "answer": "cedar-091, coral-170, olive-659",
+    "answer_source": "model",
+    "patch": ""
+  },
+  "seconds": 15.78,
+  "child_maxrss_mib": 22.27,
+  "score": {
+    "used_grep": true,
+    "positions_correct": 3,
+    "in_order": true,
+    "exact": true
+  }
+}

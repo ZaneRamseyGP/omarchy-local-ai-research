@@ -1,0 +1,27 @@
+{
+  "model": "Qwen3-VL-2B-Instruct-Q4_K_M.gguf",
+  "model_sha256": "858fcf2a39dc73b26dd86592cb0a5f949b59d1edb365d1dea98e46b02e955e56",
+  "engine": "aa5666db4c6d913a4394a1451c632aa77cfa19df773189bc6935872fba07d1aa",
+  "tokenizer": "1e40c8b0d898a65026544fd39c4a46cd240782b1391ad869ba581e4e46841a6a",
+  "code": {
+    "shortlist.py": "fe6a4d7ba0d28597a4bfd46474e3e3b35d5a4ac0291c760fad592ff46ada4ea6",
+    "evidence.py": "3200f263a017e387cd75ae4268ad345fd94fbbee2ac375fa8e69021241cbafef",
+    "m1_ai.py": "0c9c1a8e97def04a04401919fc1d727f9354c3ed6fac33a393b954143491ca9c",
+    "long.py": "9be72b44f70e834c9b2d045f041b1393f894265096c56428ef704908c2315962",
+    "verify.py": "bea1750d02cb3efb9df3d3e44fbf0f0505277b5bc9508318112b853cd725ee78"
+  },
+  "sizes": [
+    8192,
+    32768,
+    65536,
+    131072,
+    200000
+  ],
+  "seeds": [
+    2718,
+    2719,
+    2720,
+    2721,
+    2722
+  ]
+}
