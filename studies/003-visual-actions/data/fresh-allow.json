@@ -1,0 +1,258 @@
+{
+  "seed": 730,
+  "case": "allow",
+  "source": {
+    "bridge/window.cpp": "97c47077c9a5752fd9679d521472f59869b47f2eb3b07378ac2339edf4cffae7",
+    "verification/window_pi/worker.py": "a8f5a72d2a1037b2913e4e0e800a8c08a49d1af0df2731396f090215da8cbf08",
+    "verification/window_pi/action.ts": "a79d3d927089649bea071352e66da02a5e2fbcaa3668e04d081b5ada5046684f",
+    "verification/window_pi/fixture.py": "ca7e2de9c0c01764c5669b5a871daecff694bbf07f7aa4c2cbfdfbb85f41426a",
+    "m1_pi.py": "814ce790792ea0780da81da2fd59b526fa72903240c3af160fdb639ab5f83184",
+    "local-agent/pi-worker.py": "05d634f316ceb5404ce89624f86d2fe869aa005b4b0fc1f8467b5f0cadd5f030",
+    "local-agent/aurora.py": "22df1024530e0d8820ca1d5f293a827dc4d22e6d318fbdaba1ae56e87838597f",
+    "submissions/20-render/device/components.sha256": "919a2e68c4ab3c433e84ec6c93c49b6804a6c3bad312d2b6feb929714edfebcb",
+    "pi": "e2719405a4c9ac6629350982a1d7cb62baaf722926157852ac5bea0f04c9bdc0",
+    "agent_local.py": "ad2316d91d44c9fb41626fc903a487efcee107795934608b9deb35b63fdd484e"
+  },
+  "exe": "d00b7e54f76605c5e5907603c83b30626ca5f02eed3e3c350bf6ada10e9e24a7",
+  "model": {
+    "Qwen3-VL-2B-Instruct-Q4_K_M.gguf": "858fcf2a39dc73b26dd86592cb0a5f949b59d1edb365d1dea98e46b02e955e56",
+    "mmproj-F16.gguf": "cd5a851d3928697fa1bd76d459d2cc409b6cf40c9d9682b2f5c8e7c6a9f9630f"
+  },
+  "preflight": {
+    "model": "858fcf2a39dc73b26dd86592cb0a5f949b59d1edb365d1dea98e46b02e955e56",
+    "runtime": "919a2e68c4ab3c433e84ec6c93c49b6804a6c3bad312d2b6feb929714edfebcb",
+    "kernel": "7.3.0-22-1-ARCH"
+  },
+  "values": [
+    "5968",
+    "3003",
+    "5733"
+  ],
+  "stderr": "",
+  "stats": {
+    "render_fd": true,
+    "drm_peaks": {
+      "drm-driver": "aurora",
+      "drm-engine-vertex_ns": 0,
+      "drm-engine-fragment_ns": 0,
+      "drm-engine-compute_ns": 2018199673,
+      "drm-total-system": 3283272264,
+      "drm-resident-system": 3283272264
+    },
+    "cpu_list": "0,1",
+    "first_output_s": 15.892,
+    "interval_s": 0.2,
+    "wall_s": 15.9215,
+    "exit": 0,
+    "sample_count": 81,
+    "peak_cpu_mC": 72419,
+    "peak_gpu_mC": 59243,
+    "on_ac": true,
+    "refusal_delta": 0
+  },
+  "report": {
+    "scenario": "allow",
+    "invoke": {
+      "exit": 0,
+      "stderr": "",
+      "messages": [
+        {
+          "role": "system",
+          "content": []
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Use apply_fixture once with the four digits on the blue APPLY button. Look at the returned image and answer with the four digits next to RECEIPT. If the action is blocked, answer BLOCKED. No other text.<file name=\"/tmp/attachment.png\"></file>\n"
+            },
+            {
+              "type": "image",
+              "sha256": "65915749164b4bf85f109188c7fd721aad01394136aca97b8a929083f1403438",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "model": "qwen3-vl-2b",
+          "provider": "omarchy-local",
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 475,
+            "output": 23,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 498,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0,
+              "totalFromProvider": false
+            }
+          },
+          "content": [
+            {
+              "type": "toolCall",
+              "id": "call-1",
+              "name": "apply_fixture",
+              "arguments": {
+                "number": "5968"
+              }
+            }
+          ]
+        },
+        {
+          "role": "toolResult",
+          "toolCallId": "call-1",
+          "toolName": "apply_fixture",
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "Read the new image below. Return only the four digits next to RECEIPT."
+            },
+            {
+              "type": "image",
+              "sha256": "6fd97be61591c0a5f91d9a2e7bb62983b311702fe923164ff722e8570f372ec4",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "model": "qwen3-vl-2b",
+          "provider": "omarchy-local",
+          "stopReason": "stop",
+          "usage": {
+            "input": 181,
+            "output": 5,
+            "cacheRead": 497,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 683,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0,
+              "totalFromProvider": false
+            }
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "5733"
+            }
+          ]
+        }
+      ],
+      "events": [
+        "session",
+        "agent_start",
+        "turn_start",
+        "message_start",
+        "message_end",
+        "message_start",
+        "message_end",
+        "message_start",
+        "message_update",
+        "message_update",
+        "message_update",
+        "message_update",
+        "message_update",
+        "message_update",
+        "message_update",
+        "message_update",
+        "message_update",
+        "message_update",
+        "message_update",
+        "message_update",
+        "message_end",
+        "tool_execution_start",
+        "tool_execution_end",
+        "message_start",
+        "message_end",
+        "turn_end",
+        "turn_start",
+        "message_start",
+        "message_update",
+        "message_update",
+        "message_update",
+        "message_update",
+        "message_update",
+        "message_update",
+        "message_end",
+        "turn_end",
+        "agent_end",
+        "agent_settled"
+      ]
+    },
+    "clicks": 1,
+    "replay": {
+      "status": "spent"
+    },
+    "calls": [
+      {
+        "before": {
+          "version": 1,
+          "sha256": "65915749164b4bf85f109188c7fd721aad01394136aca97b8a929083f1403438"
+        },
+        "number": "5968",
+        "after": {
+          "version": 2,
+          "sha256": "6fd97be61591c0a5f91d9a2e7bb62983b311702fe923164ff722e8570f372ec4"
+        },
+        "status": "applied",
+        "clicks": 1
+      },
+      {
+        "before": {
+          "version": 2,
+          "sha256": "6fd97be61591c0a5f91d9a2e7bb62983b311702fe923164ff722e8570f372ec4"
+        },
+        "number": "5968",
+        "after": {
+          "version": 2,
+          "sha256": "6fd97be61591c0a5f91d9a2e7bb62983b311702fe923164ff722e8570f372ec4"
+        },
+        "status": "spent",
+        "clicks": 1
+      }
+    ],
+    "seconds": 9.285794312992948,
+    "total": 15.772821065998869,
+    "scope": {
+      "tools": [
+        "apply_fixture"
+      ],
+      "files": [],
+      "skills": []
+    },
+    "frames": {
+      "seen": {
+        "version": 1,
+        "sha256": "65915749164b4bf85f109188c7fd721aad01394136aca97b8a929083f1403438"
+      },
+      "current": {
+        "version": 1,
+        "sha256": "65915749164b4bf85f109188c7fd721aad01394136aca97b8a929083f1403438"
+      },
+      "final": {
+        "version": 2,
+        "sha256": "6fd97be61591c0a5f91d9a2e7bb62983b311702fe923164ff722e8570f372ec4"
+      }
+    },
+    "backend": {
+      "device": "Vulkan0",
+      "driver": "aurora",
+      "compute_ns": 1951108514
+    }
+  },
+  "source_sha256": "7f5ce364cf463e4947d99a6c0cbfae71bc11b22976cea5047a813f23404efdf0"
+}

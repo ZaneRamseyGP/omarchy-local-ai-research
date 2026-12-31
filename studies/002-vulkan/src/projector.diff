@@ -1,0 +1,6 @@
+--- a/pi-worker.py
++++ b/pi-worker.py
+@@ -213 +213,2 @@
+-        command.extend(["--mmproj", "/projector.gguf", "--no-mmproj-offload"])
++        projector = "--mmproj-offload" if request.get("gpu") is True else "--no-mmproj-offload"
++        command.extend(["--mmproj", "/projector.gguf", projector])

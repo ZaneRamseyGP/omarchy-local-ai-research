@@ -1,0 +1,88 @@
+{
+  "mode": "vision",
+  "case": "preview",
+  "argv": [
+    "--pi",
+    "--gpu",
+    "--json",
+    "--image",
+    "window.jpeg",
+    "--suggest",
+    "config.json",
+    "Read the four digits on the blue APPLY button. In config.json replace only 0000 with those four digits. Keep count as 7. Read back the file and report the code."
+  ],
+  "sources": {
+    "m1_ai.py": "97d504a9b64ce9c53a7581e0969ba5895eb767ac44cfbb37b67bb28638632c76",
+    "m1_pi.py": "814ce790792ea0780da81da2fd59b526fa72903240c3af160fdb639ab5f83184",
+    "pi-worker.py": "05d634f316ceb5404ce89624f86d2fe869aa005b4b0fc1f8467b5f0cadd5f030",
+    "pi-scope.ts": "881fbeaa49c2e8f27df1765d5df59faea5b03c5a6ed0371b27a8b6b919cd33fe",
+    "aurora.py": "22df1024530e0d8820ca1d5f293a827dc4d22e6d318fbdaba1ae56e87838597f",
+    "vision.py": "81f202efbe6ea0bbebd328e881f093de2be519aed9462503ab27f845dad00274",
+    "pi": "e2719405a4c9ac6629350982a1d7cb62baaf722926157852ac5bea0f04c9bdc0",
+    "agent_local.py": "ad2316d91d44c9fb41626fc903a487efcee107795934608b9deb35b63fdd484e",
+    "native_pi_trials.py": "169bc6c16d39b28f5b4b574aea5605025807c1dd62cc38364c85d90e85dc7bf6",
+    "SKILL.md": "3087130508befd9ddd4fe7ffab50f62a793d1968e684810adb67c7ade8bcf438"
+  },
+  "models": {
+    "Qwen3-VL-2B-Instruct-Q4_K_M.gguf": "858fcf2a39dc73b26dd86592cb0a5f949b59d1edb365d1dea98e46b02e955e56",
+    "mmproj-F16.gguf": "cd5a851d3928697fa1bd76d459d2cc409b6cf40c9d9682b2f5c8e7c6a9f9630f"
+  },
+  "image": "ff50fabe5c8d4c80e97c0b584c21f248cbbdc19df3f654f50a6ea09faa459060",
+  "inputs": "05cfd7d4a43b0765c38fece865ed8889211fe8cf96c92df9e0b894a9649bac96",
+  "stats": {
+    "render_fd": true,
+    "drm_peaks": {
+      "drm-driver": "aurora",
+      "drm-engine-vertex_ns": 0,
+      "drm-engine-fragment_ns": 0,
+      "drm-engine-compute_ns": 3900859225,
+      "drm-total-system": 3296376440,
+      "drm-resident-system": 3296376440
+    },
+    "cpu_list": "0,1",
+    "first_output_s": 19.3105,
+    "interval_s": 0.25,
+    "wall_s": 19.326,
+    "exit": 0,
+    "sample_count": 79,
+    "peak_cpu_mC": 72388,
+    "peak_gpu_mC": 62076,
+    "on_ac": true,
+    "refusal_delta": 0
+  },
+  "result": {
+    "model": "qwen3-vl-2b",
+    "provider": "omarchy-local",
+    "calls": [
+      {
+        "tool": "read",
+        "status": "ok"
+      },
+      {
+        "tool": "edit",
+        "status": "ok"
+      },
+      {
+        "tool": "read",
+        "status": "ok"
+      }
+    ],
+    "answer": "The four digits on the blue APPLY button are 7061. The config.json file has been updated accordingly.",
+    "answer_source": "model",
+    "patch": "--- a/config.json\n+++ b/config.json\n@@ -1 +1 @@\n-{\"code\":\"0000\",\"count\":7}\n+{\"code\":\"7061\",\"count\":7}\n",
+    "transcription": "LOCAL TEST\nWAITING\nAPPLY 7061",
+    "backend": {
+      "device": "Vulkan0",
+      "driver": "aurora",
+      "compute_ns": 3841910851,
+      "peak": {
+        "cpu_mC": 72388,
+        "gpu_mC": 62076
+      }
+    }
+  },
+  "error": "",
+  "unchanged": true,
+  "source_sha256": "65358a1d8faedde2a7b6ae7b545ce0aeb7608ac95d70f62fd415aa7087470986",
+  "sequence": 8
+}

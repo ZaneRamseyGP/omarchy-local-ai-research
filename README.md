@@ -1,49 +1,19 @@
 # Omarchy local AI research
 
-Independent experiments on Apple Silicon running Omarchy Linux. Each study includes the inputs or a way to reconstruct them, the model's actual answers, and the code used to score them.
+Independent measurements on Apple Silicon running Omarchy Linux. Each study links a specific observation to the inputs, outputs and checks behind it.
 
-[Study 001](studies/001-inventory/) · [All 55 results](studies/001-inventory/data/results.csv) · [Research log](CHANGELOG.md) · [Share a replication](CONTRIBUTING.md)
+| Question | What we observed on one M1 Max | Evidence |
+| --- | --- | --- |
+| Who stopped a click on a changed window? | The model proposed the old number twice. The controller rejected both requests before a click. | [003 · Screenshot replay](studies/003-visual-actions/) |
+| Where did Vulkan help? | In six text pairs, output started sooner but generation took longer. In four image pairs, moving the projector to Vulkan cut elapsed time at a cost of about 805 MiB more GPU resident memory. | [002 · Timing and memory](studies/002-vulkan/) |
+| How much of a 200,000-token inventory did a lookup need? | In one paired trial, eight selected lines yielded all three labels in 3.69 seconds. The full prompt yielded one in the right position in 7 hours 22 minutes. The question named the fields and marker. | [001 · Long context and search](studies/001-inventory/) |
 
-## 200,000 tokens on an M1 Max
+## Check the evidence
 
-**Three marked fields took 7 hours 22 minutes to find with the full prompt and 3.69 seconds with eight selected lines.** The full prompt got one field in the right position. The eight-line prompt got all three.
+Run `python3 -B check.py` with Python 3.11 or later. It verifies archived data, scores and tables offline without a model. Individual reports explain which experiments can be replayed.
 
-This was a lookup in a synthetic shipping inventory. The question named the fields and the `AUDITED` marker. All three workflows ran locally with Qwen3-VL-2B-Instruct Q4_K_M on CPU. Only the full-prompt workflow sent 200,000 tokens to the model.
+## What gets published
 
-![Elapsed time on a logarithmic scale. Full-prompt time rose from 90 seconds at 8,192 tokens to over seven hours at 200,000. Pi search took 16 to 29 seconds across the paired runs and eight-line selection stayed under four seconds.](studies/001-inventory/timing.svg)
+We add results that change what a reader can conclude. That includes failures, corrections and replications that strengthen or challenge an earlier finding. We keep earlier datasets intact and document changes in the [research log](CHANGELOG.md).
 
-### Same inventory, three workflows
-
-| Run at 200,000 source tokens, seed 2718 | Time | Correct positions | What the model saw |
-| --- | ---: | ---: | --- |
-| [Full prompt](studies/001-inventory/data/full/200000-2718.json) | 7 h 22 m 28 s | 1/3 | The entire prompt |
-| [Pi with grep](studies/001-inventory/data/pi/200000-2718.json) | 16.63 s | 3/3 | A search task and the matching records |
-| [Eight-line shortlist](studies/001-inventory/data/shortlist/200000-2718.json) | 3.69 s | 3/3 | A 211-token prompt including instructions |
-
-The elapsed-time ratio was about **7,200× for this one lookup**. The model processed dramatically less text. The ratio compares different workflows, including startup and different CPU settings. It tells us very little about inference speed on equal inputs or about reasoning across a whole book.
-
-### Did it repeat?
-
-Across five inventory sizes and five seeds, both search methods placed **75 of 75 labels** correctly. The shortlist matched the exact answer string in 24 of 25 trials and Pi in 22 of 25. The remaining answers differed in spacing. At the largest size the five-run medians were **4.09 s** and **15.64 s**, respectively.
-
-Full-prompt testing used one seed per size. The longest exact answer in that series came at 65,536 tokens. More seeds would be needed to estimate reliability or identify a context limit.
-
-**Practical takeaway** — If a file has predictable fields, try a parser first. If the question needs a model, test how well a search tool can select the evidence before sending the entire file. These tasks deliberately make search easy.
-
-## Check the results locally
-
-Python 3.11 or later is enough to regenerate the inventories, replay the ranking, score all 55 saved answers and check the five full-prompt logs. No model download or network connection is required.
-
-```sh
-git clone https://github.com/ZaneRamseyGP/omarchy-local-ai-research.git
-cd omarchy-local-ai-research
-python3 -B check.py
-```
-
-Try a deterministic lookup on the same 200,000-token source without loading a model.
-
-```sh
-python3 -B studies/001-inventory/src/run.py fields
-```
-
-The [technical report](studies/001-inventory/) explains the error cases, measurement boundaries, and how to rerun inference. To follow new work, use **Watch → Custom → Releases** on GitHub. [Release snapshots](https://github.com/ZaneRamseyGP/omarchy-local-ai-research/releases) keep earlier data available as methods evolve.
+[Share a result](CONTRIBUTING.md) · [Download a dated release](https://github.com/ZaneRamseyGP/omarchy-local-ai-research/releases)

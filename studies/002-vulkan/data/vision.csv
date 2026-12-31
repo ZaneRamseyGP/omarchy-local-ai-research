@@ -1,0 +1,9 @@
+task,projector,sequence,wall_s,gpu_resident_bytes
+initial,cpu,1,50.7587,2429103600
+initial,vulkan,5,14.0805,3274945832
+lookup,cpu,2,92.4061,2454858744
+lookup,vulkan,6,16.9346,3299324552
+confirmed,cpu,3,54.9357,2430152176
+confirmed,vulkan,7,14.0595,3273897256
+preview,cpu,4,56.076,2452435088
+preview,vulkan,8,19.326,3296376440

@@ -1,0 +1,9 @@
+{
+  "llama-cli": "db6c684667f15de7a47b2f047a4f4e30d169901649865ebf6becf372f0210754",
+  "llama-bench": "792befde372ace48c4c7bd49cdaac2d728d8d7b211fd1dee1881e70c292be3ad",
+  "llama-completion": "aa5666db4c6d913a4394a1451c632aa77cfa19df773189bc6935872fba07d1aa",
+  "llama-server": "f9d52a8cb974814f462e890af67b71d6e757d1e96528b2394d129e917fd2c8de",
+  "libggml-vulkan.so": "2cc9d5b94bba00110307ec2ea8bd2b291745073e0c994ebdc5bee5828a63818c",
+  "libvulkan_aurora.so": "eead3e3f588be077f1da3025fa2e5cf055d553c0db996f5dbadf4b31a291b45c",
+  "aurora_icd.aarch64.json": "72a11c0142160a439efc0529d675bf9f30162cd13a0b6fe5260b4c896e3a4348"
+}
